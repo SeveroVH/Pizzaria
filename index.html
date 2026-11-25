@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!--Aceita caracteres especiais (ç,ã, é...)-->
+    <meta charset="UTF-8">
+
+    <!--faz com que o site se ajuste na tela do celular-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--O nome que aparece na abazinha do navegador-->
+    <title>Document</title>
+
+    <!--Fontes(aparencia da letra) que foram baixadas pelo Google Fonts:
+    Alfa, slab, one e archivo, black(titulos) e Open sans que seriam textos-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!--liga os 2 arquivos HTML(parte escrita do site/imagens) e CSS(css é a estética do site)-->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <!--Cabeçalho do site(menu de troca de cor, onde se localiza logo+nome, abas, botões)-->
+<nav>
+    <div class="nav">
+
+        <!--logo e nome-->
+        <div class="marca">
+            <img src="assents/LOGO.png" alt="Logo: Brasa Pizzaria" class="logo">
+            <span>Brasa <em> PIzzaria</em></span>
+        </div>
+            
+            <!-- abas de trocar de página
+             cada botão tem "data-page" que seriao "nome da pagina" O javascript lê
+             esse nome para encontrar a página que corresponde a escolha do usuário-->
+
+        <div class="abas nav">
+            <button class="abas nav" data-page="inicio">Início</button>
+            <button class="abas nav" data-page="sabores">Sabores</button>
+            <button class="abas nav" data-page="bebidas">Bebidas</button>
+            <button class="abas nav" data-page="pedidos">Pedidos</button>
+            <button class="abas nav" data-page="sorteio">Sorteio</button>
+   </div>
+
+     <!-- botões carrrinho, modo claro/escuro etc...-->
+    <div class="ações-da-nav">
+      <!--os efeitos que ficam escritos naturalmente pelo formato ficam escondidos(ex:bolinha, 
+      numero de itens) ja começa escondida,
+      o (display:none). O JS mostra quando houver itens.-->
+      <button id="cartão-btn" class="cartão-btn🛒">Carrinho<span id="cart-badge" class="cart-badge" style="display: none;">0</span></button>
+      <button id="theme-toggle" class="theme-btn">🌙 Escuro</button>
+    </div>
+  </div>
+</nav> 
+
+<!--janela de finalizar o pedido-->
+<div id="checkout-modal" class="modal-overlay">
+    <div class="modal-content">
+        <!--O "x"  para fechar a janela (&times é o codigo desse simbolo)-->
+        <span id="checkout-close" class="modal-close">&times;</span>
+        <h3>Finalizar Pedido</h3>
+
+
+   <div id="modal-cart-summary"></div>
+   <p>Dados para entrega (prometemos chegar em menos de 1h):</p>
+
+   <!--formulario de dados do cliente que ele deve preencher-->
+   <form id="checkout-form">
+
+       <!--nome do cliente(obrigatório, minimo 3 letras)-->
+       <input type="text" id="user-name" placeholder="Nome completo" required minlength="3">
+
+       <!--WhatsApp(obrigatorio, minimo de 3 letras)-->
+       <input type="text" id="user-whatsapp" placeholder="WhatsApp com DDD - ex(11 99999-9999)" required pattern="\(?\d{2}\)?\s?9?\d{4}-?\d{4}" title="Informe o DDD + número, ex:(11) 99999-9999">
+       
+       <!--Endereço(obrigatório, mínimo 8 caracteres)-->
+       <input type="text" id="user-address" placeholder="Endereço de entrega (rua, número, bairro etcc...)" required minlength="8">
+
+       <!--botão de envio-->
+       <button type="submit" class="cta-button">Finalizar Pedido</button>
+
+
+
+    <!--Forma de pagamento (lista para escolher)-->
+       <select id="user-payment" required>
+        <option value="Pix">Pagamento: Pix </option>
+        <option value="Cartão de Débito">Pagamento: Débito</option>
+        <option value="Cartão de Crédito">Pagamento: Crédito</option>
+       </select>
+      <!--botão de enviar-->
+       <button type="submit" class="cta-button">Confirmar pedido</button>
+     </form>
+
+    <!--mensagem de resposta ("pedido recebido!" ou erro)-->
+    <p id="Modal-feedback" class="feedback-msg"></p>
+    </div>
+</div>    
+<!-- JANELA CARRINHO
+     começa invisível. A lista de itens e o texto de "vazio"
+     começam sem conteúdo: a função renderCart() (no script.js)
+     decide o que mostrar, conforme haja itens ou não.-->
+    
+<div id="cart-modal" class="modal-overlay">
+    <div class="modal-content">
+
+        <!-- O "×" para fechar -->
+        <span id="cart-close" class="modal-close">&times;</span>
+
+        <h3>Seu carrinho</h3>
+
+        <!-- A lista de itens (o JavaScript preenche) -->
+        <ul id="cart-list" class="cart-list"></ul>
+
+        <!-- Aviso de carrinho vazio (começa escondido) -->
+        <p id="cart-empty-msg" class="cart-empty" style="display:none;">Seu carrinho está vazio. Escolha pizzas na aba Sabores ou bebidas na aba Bebidas.</p>
+
+        <!-- A linha do total (começa escondida) -->
+        <div id="cart-total" class="cart-total" style="display:none;">
+            <span>Total</span>
+            <span id="cart-total-value">R$ 0</span>
+        </div>
+
+        <!-- Fecha esta janela e abre a de "Finalizar pedido" -->
+        <button id="cart-checkout-btn" class="cta-button" style="width:100%;">Finalizar pedido</button>
+
+    </div>
+</div>
+
+
+<!-- INÍCIO
+     Tem a activ é a página que aparece primeiro.
+     O aviso de promoção é inserido pelo JavaScript dentro de
+     ".hero", acima do título. -->
+     
+<section id="inicio" class="page active">
+
+    <!-- Título da página --- -->
+    <header class="hero">
+        <h1>Melhor pizza da região!</h1>
+    </header>
+
+    <div class="block">
+
+        <!--  "Por que nos escolher?" (esquerda) e chamada (direita) -->
+        <div class="why-grid wrap" style="padding:0;">
+
+            <!-- Lado esquerdo: motivos para escolher a pizzaria -->
+            <div class="why">
+                <h2 class="why-title">Por que nos escolher?</h2>
+                <ul>
+                    <li>Entregamos sua pizza em menos de 1h;</li>
+                    <li>Aceitamos: Pix, Débito, Crédito;</li>
+                    <li>Utilizamos ingredientes importados diretamente da <em>Itália</em>;</li>
+                    <li>Pizzaria mais antiga da região, 35 anos fazendo história.</li>
+                </ul>
+            </div>
+
+            <!-- chamada + botão (data-goto="sabores" leva à Sabores) -->
+            <div class="pick">
+                <h2>Escolha da melhor para sua mesa!</h2>
+                <button class="cta-button" data-goto="sabores">Ver sabores</button>
+            </div>
+
+        </div>
+
+        <!-- carro-chefe  logo  doce -->
+        <div class="showcase wrap" style="padding:0;">
+
+            <!--o carro-chefe da casa -->
+            <figure class="show-card">
+                <figcaption>Carro-chefe da casa!</figcaption>
+                <img src="assents/file_com_fritas.jpg" alt="Pizza de filé com fritas">
+                <button class="ghost-btn" data-goto="sabores">Pedir agora</button>
+            </figure>
+            <!-- a logo -->
+            <div class="logo-center">
+                <img src="assents/LOGO.png" alt="Brasa Pizzaria">
+            </div>
+
+            <!-- a pizza doce -->
+            <figure class="show-card">
+                <figcaption>Adoce sua vida</figcaption>
+                <img src="assents/prestigio.jpeg" alt="Pizza doce de prestígio">
+                <button class="ghost-btn" data-goto="sabores">Pedir agora</button>
+            </figure>
+
+        </div>
+    </div>
+</section>
+
+
+<!--
+     — SABORES
+     Começa escondida (não tem a classe "active") até o cliente
+    
+    
+       1 Título + "Quanta fome?"    2 Campo de busca
+       3 Montador de pizza           4 Cards dos sabores -->
+<section id="sabores" class="page area-sabores">
+    <div class="block">
+
+        <!--1 Título e seletor de tamanho -->
+        <div class="sabores-top wrap" style="padding:0;">
+
+            <!-- Título "sabores" e frase -->
+            <div>
+                <h2 class="big-title">sabores</h2>
+                <p class="sub">Escolha o tamanho e adicione os sabores à sua pizza.</p>
+            </div>
+
+            <!-- "Quanta fome?": escolher o tamanho da pizza.
+                 data-size liga cada botão à tabela SIZES do script.js
+                 b = Brotinho, n = Normal, g = Grande.
+                 -->
+            <div class="fome-box">
+                <h3>Quanta fome?</h3>
+                <div class="size-picker" id="size-picker">
+                    <button class="size-btn active" data-size="b">Brotinho<small>4 fatias · 1 sabor</small></button>
+                    <button class="size-btn" data-size="n">Normal<small>8 fatias · 2 sabores</small></button>
+                    <button class="size-btn" data-size="g">Grande<small>16 fatias · 4 sabores</small></button>
+                </div>
+                <p class="size-note">Preço da pizza inteira. Com mais de um sabor, vale o preço do mais caro.</p>
+            </div>
+
+        </div>
+
+        <!-- Campo de busca -->
+        <div class="search-container wrap" style="padding:0;">
+            <input type="text" id="feature-search" placeholder="Pesquisar sabor (ex: queijo, chocolate, frango)...">
+
+            <!-- Mensagem que só aparece quando não acha nada -->
+            <p id="no-results" class="no-results-msg">Nenhum sabor encontrado com esse termo.</p>
+        </div>
+
+        <!-- Montador de pizza 
+             Mostra os sabores já escolhidos.
+             Quando o limite do tamanho é atingido, a pizza vai
+             para o carrinho. O JavaScript preenche este quadro. -->
+        <div class="builder wrap" id="builder">
+
+            <!-- Linha do topo: título e contador -->
+            <div class="builder-head">
+                <strong id="builder-title">Sua pizza: Brotinho</strong>
+                <span id="builder-count">0/1 sabor</span>
+            </div>
+
+            <!-- As "etiquetas" dos sabores escolhidos (sem nada) -->
+            <ul id="builder-list" class="chips"></ul>
+
+            <!-- Frase de dica -->
+            <p id="builder-hint" class="builder-hint">Escolha os sabores abaixo.</p>
+
+            <!-- Botões (começam desativados: "disabled") -->
+            <div class="builder-actions">
+                <button id="builder-close" class="cta-button small" disabled>Fechar pizza com os sabores escolhidos</button>
+                <button id="builder-clear" class="ghost-btn" disabled>Limpar</button>
+            </div>
+
+        </div>
+
+        <!-- Cards dos sabores 
+             Cada card guarda seus dados em "data-":
+               data-id   = número de identificação do sabor
+               data-name = nome do sabor
+               data-pb   = preço no Brotinho
+               data-pn   = preço no Normal
+               data-pg   = preço no Grande
+             Para adicionar um sabor: copie um card inteiro, cole no
+             final da lista e troque o id, o nome, os preços, a foto
+             e a descrição. -->
+        <div class="flavors-grid wrap" style="padding:0;">
+
+            <!-- Sabor 1 -->
+            <article class="card flavor" data-id="1" data-name="Filé com fritas" data-pb="32" data-pn="62" data-pg="118">
+                <img src="assents/file_com_fritas.jpg" alt="Pizza de filé com fritas" loading="lazy">
+                <div class="card-body">
+                    <h3>Filé com fritas</h3>
+                    <div class="price">R$ 32</div>
+                    <p>Molho de tomate, queijo mussarela, filé mignon em tiras, batata frita e orégano.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 2 -->
+            <article class="card flavor" data-id="2" data-name="Brasileirinha" data-pb="28" data-pn="54" data-pg="102">
+                <img src="assents/brasileirinha.jpeg" alt="Pizza brasileirinha" loading="lazy">
+                <div class="card-body">
+                    <h3>Brasileirinha</h3>
+                    <div class="price">R$ 28</div>
+                    <p>Molho de tomate, queijo mussarela, presunto, ovos cozidos, cebola, ervilha, azeitonas e orégano.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 3 -->
+            <article class="card flavor" data-id="3" data-name="4 queijos" data-pb="30" data-pn="58" data-pg="110">
+                <img src="assents/4_queijos.jpeg" alt="Pizza de quatro queijos" loading="lazy">
+                <div class="card-body">
+                    <h3>4 queijos</h3>
+                    <div class="price">R$ 30</div>
+                    <p>Queijo mussarela, gorgonzola, parmesão, provolone, molho de tomate e orégano.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 4 -->
+            <article class="card flavor" data-id="4" data-name="Bacon" data-pb="29" data-pn="56" data-pg="106">
+                <img src="assents/bacon.jpeg" alt="Pizza de bacon" loading="lazy">
+                <div class="card-body">
+                    <h3>Bacon</h3>
+                    <div class="price">R$ 29</div>
+                    <p>Molho de tomate, queijo mussarela, bacon em cubos, cebola e orégano.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 5 -->
+            <article class="card flavor" data-id="5" data-name="Frango com catupiry" data-pb="28" data-pn="54" data-pg="102">
+                <img src="assents/frango_catupiry.jpeg" alt="Pizza de frango com catupiry" loading="lazy">
+                <div class="card-body">
+                    <h3>Frango com catupiry</h3>
+                    <div class="price">R$ 28</div>
+                    <p>Molho de tomate, queijo mussarela, frango desfiado, catupiry e orégano.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 6 -->
+            <article class="card flavor" data-id="6" data-name="Calabresa" data-pb="26" data-pn="50" data-pg="94">
+                <img src="assents/calabresa.jpeg" alt="Pizza de calabresa" loading="lazy">
+                <div class="card-body">
+                    <h3>Calabresa</h3>
+                    <div class="price">R$ 26</div>
+                    <p>Molho de tomate, queijo mussarela, calabresa fatiada, cebola e orégano.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 7 (doce) -->
+            <article class="card flavor" data-id="7" data-name="Prestígio" data-pb="30" data-pn="56" data-pg="106">
+                <img src="assents/prestigio.jpeg" alt="Pizza doce de prestígio" loading="lazy">
+                <div class="card-body">
+                    <h3>Prestígio</h3>
+                    <div class="price">R$ 30</div>
+                    <p>Chocolate, coco ralado e leite condensado.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 8 (doce) -->
+            <article class="card flavor" data-id="8" data-name="Chocolate" data-pb="28" data-pn="52" data-pg="98">
+                <img src="assents/chocolate.jpeg" alt="Pizza doce de chocolate" loading="lazy">
+                <div class="card-body">
+                    <h3>Chocolate</h3>
+                    <div class="price">R$ 28</div>
+                    <p>Chocolate ao leite, queijo mussarela e granulado de chocolate.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+            <!-- Sabor 9 (doce)-->
+            <article class="card flavor" data-id="9" data-name="Banana com canela" data-pb="28" data-pn="52" data-pg="98">
+                <img src="assents/banana.jpeg" alt="Pizza doce de banana com canela" loading="lazy">
+                <div class="card-body">
+                    <h3>Banana com canela</h3>
+                    <div class="price">R$ 28</div>
+                    <p>Queijo mussarela, banana fatiada, canela e leite condensado.</p>
+                    <button class="add-cart-btn">+ Adicionar</button>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!--
+     — BEBIDAS
+     Cada bebida é um card simples com UM preço só (data-price).
+     O botão "+ Adicionar" joga a bebida direto no carrinho.
+     Para ADICIONAR uma bebida: copie um card, cole no final da
+     lista e troque o id , o nome, o preço e o emoji.
+      -->
+<section id="bebidas" class="page area-bebidas">
+    <div class="block">
+
+        <!-- Título da página -->
+        <div class="wrap" style="padding:0;">
+            <div class="section-head">
+                <h2>Bebidas</h2>
+                <p>Gelada, do jeito que pizza pede.</p>
+            </div>
+        </div>
+
+        <!-- Lista de bebidas -->
+        <div class="drinks-grid wrap" style="padding:0;">
+
+            <!-- Bebida 1 -->
+            <div class="card drink" data-id="101" data-name="Coca-Cola 2L" data-price="12">
+                <div class="drink-icon" aria-hidden="true">🥤</div>
+                <h3>Coca-Cola 2L</h3>
+                <div class="price">R$ 12</div>
+                <button class="add-cart-btn">+ Adicionar</button>
+            </div>
+
+            <!-- Bebida 2 -->
+            <div class="card drink" data-id="102" data-name="Guaraná 2L" data-price="10">
+                <div class="drink-icon" aria-hidden="true">🥤</div>
+                <h3>Guaraná 2L</h3>
+                <div class="price">R$ 10</div>
+                <button class="add-cart-btn">+ Adicionar</button>
+            </div>
+
+            <!-- Bebida 3 -->
+            <div class="card drink" data-id="103" data-name="Suco de laranja 1L" data-price="11">
+                <div class="drink-icon" aria-hidden="true">🍊</div>
+                <h3>Suco de laranja 1L</h3>
+                <div class="price">R$ 11</div>
+                <button class="add-cart-btn">+ Adicionar</button>
+            </div>
+
+            <!-- Bebida 4 -->
+            <div class="card drink" data-id="104" data-name="Refrigerante lata" data-price="6">
+                <div class="drink-icon" aria-hidden="true">🥫</div>
+                <h3>Refrigerante lata</h3>
+                <div class="price">R$ 6</div>
+                <button class="add-cart-btn">+ Adicionar</button>
+            </div>
+
+            <!-- Bebida 5 -->
+            <div class="card drink" data-id="105" data-name="Água mineral 500ml" data-price="4">
+                <div class="drink-icon" aria-hidden="true">💧</div>
+                <h3>Água mineral 500ml</h3>
+                <div class="price">R$ 4</div>
+                <button class="add-cart-btn">+ Adicionar</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!--
+     — PEDIDOS
+     Mostra os pedidos que o cliente já fez neste aparelho
+     (guardados no navegador). feita no JS -->
+<section id="pedidos" class="page area-pedidos">
+    <div class="block">
+
+        <!-- Título da página -->
+        <div class="wrap" style="padding:0;">
+            <div class="section-head accent-muted">
+                <h2>Meus pedidos</h2>
+                <p>Pedidos feitos neste aparelho. Clique em um pedido para marcar como entregue.</p>
+            </div>
+        </div>
+
+        <!-- Lista de pedidos -->
+        <div class="task-container">
+            <!-- Aviso que aparece quando ainda não tem pedidos -->
+            <p id="order-empty" class="cart-empty" style="display:none;">Você ainda não fez nenhum pedido.</p>
+
+            <!-- A lista em si (o JS prenche) -->
+            <ul id="order-list" class="task-list"></ul>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- 
+    — SORTEIO
+     Um botão que "consulta" o pizzaiolo e sorteia uma sugestão.
+     É uma simulação: não usa inteligência artificial de verdade. -->
+<section id="sorteio" class="page area-sorteio">
+    <div class="block">
+
+        <!-- Título da pagina -->
+        <div class="wrap" style="padding:0;">
+            <div class="section-head accent-red">
+                <h2>Sorteio do pizzaiolo</h2>
+                <p>Sem ideia do que pedir? Deixe o pizzaiolo sugerir.</p>
+            </div>
+        </div>
+
+        <!-- Botão e caixa do resultado -->
+        <div class="ai-container">
+            <button id="ai-generate-btn" class="ai-btn">Sortear uma sugestão</button>
+
+            <!-- A caixa começa escondida e aparece depois do clique -->
+            <div id="ai-result-box" class="ai-result-box" style="display:none;">
+                <p id="ai-output-text"></p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- 
+     RODAPÉ/LIGAÇÃO COM O JAVASCRIPT
+-->
+
+<!-- O rodapé fica FORA das páginas, por isso aparece em todas elas -->
+<footer>
+    Brasa Pizzaria · Rua das Brasas, 100 · Ter–dom, 18h–23h ·
+    <a href="https://www.reclameaqui.com.br" target="_blank" rel="noopener">Reclame Aqui</a>
+</footer>
+
+<!-- Liga este HTML ao arquivo de js
+     Fica no finall porque o Js só pode mexer nos
+     tags depois que eles já estão na página. -->
+<script src="script.js"></script>
+
+</body>
+</html>
