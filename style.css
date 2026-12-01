@@ -191,7 +191,7 @@ button.abas {
     white-space: nowrap;                     /* o texto nunca quebra de linha */
 }
 
-/* A aba da página que está aberta agora (destacada) */
+/* A aba da página que está aberta agora  */
 button.abas.active {
     background: var(--fire);
     color: var(--on-fire);

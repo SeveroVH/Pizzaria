@@ -14,7 +14,7 @@
 
 
 /* 
-TROCAR DE PÁGINA (MENU DO TOPO)
+TROCAR DE PÁGINA 
    
    O site tem 5 "páginas" dentro do mesmo arquivo só uma aparece de cada vez.
    Cada botão do menu tem no HTML um data-page="nome-da-página".
