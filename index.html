@@ -29,7 +29,7 @@
         <!--logo e nome-->
         <div class="marca">
             <img src="assents/LOGO.png" alt="Logo: Brasa Pizzaria" class="logo">
-            <span>Brasa <em> PIzzaria</em></span>
+            <span>Brasa <em> Pizzaria</em></span>
         </div>
             
             <!-- abas de trocar de página
@@ -42,6 +42,7 @@
             <button class="abas nav" data-page="bebidas">Bebidas</button>
             <button class="abas nav" data-page="pedidos">Pedidos</button>
             <button class="abas nav" data-page="sorteio">Sorteio</button>
+            <button class="abas nav" data-page="contratar">Contratar pizzaiolo</button>   <!-- formulário faltando -->
    </div>
 
      <!-- botões carrrinho, modo claro/escuro etc...-->
@@ -497,6 +498,69 @@
 
     </div>
 </section>
+<!--
+    — CONTRATAR PIZZAIOLO
+     Formulário para quem quer trabalhar na pizzaria.
+     O envio é feito pelo JavaScript (bloco 13 do script.js),
+     que manda os dados para o arquivo contratar_pizzaiolo.php. -->
+<section id="contratar" class="page area-contratar">
+    <div class="block">
+
+        <!-- Título da página -->
+        <div class="wrap" style="padding:0;">
+            <div class="section-head accent-red">
+                <h2>Contratar pizzaiolo</h2>
+                <p>Quer trabalhar com a gente? Preencha seus dados e entraremos em contato.</p>
+            </div>
+        </div>
+
+        <!-- Formulário de candidatura -->
+        <div class="contratar-container">
+            <form id="contratar-form" class="contratar-form">
+
+                <label for="cand-nome">Nome completo</label>
+                <input type="text" id="cand-nome" placeholder="Seu nome completo" required minlength="3">
+
+                <label for="cand-whatsapp">WhatsApp</label>
+                <input type="text" id="cand-whatsapp" placeholder="WhatsApp com DDD - ex(11 99999-9999)" required>
+
+                <label for="cand-email">E-mail</label>
+                <input type="email" id="cand-email" placeholder="seu@email.com" required>
+
+                <label for="cand-cidade">Cidade / bairro onde mora</label>
+                <input type="text" id="cand-cidade" placeholder="Ex: Centro, Rio Claro" required minlength="3">
+
+                <label for="cand-experiencia">Anos de experiência com pizza</label>
+                <input type="number" id="cand-experiencia" min="0" max="60" value="0" required>
+
+                <label for="cand-funcao">Função desejada</label>
+                <select id="cand-funcao" required>
+                    <option value="Pizzaiolo">Pizzaiolo</option>
+                    <option value="Auxiliar de pizzaiolo">Auxiliar de pizzaiolo</option>
+                    <option value="Pizzas doces">Especialista em pizzas doces</option>
+                    <option value="Massa e forno">Especialista em massa e forno</option>
+                </select>
+
+                <label for="cand-turno">Disponibilidade</label>
+                <select id="cand-turno" required>
+                    <option value="Noite (18h-23h)">Noite (18h-23h)</option>
+                    <option value="Fins de semana">Fins de semana</option>
+                    <option value="Qualquer horário">Qualquer horário</option>
+                </select>
+
+                <label for="cand-sobre">Fale um pouco sobre você</label>
+                <textarea id="cand-sobre" rows="4" maxlength="500" placeholder="Onde já trabalhou, que tipos de pizza sabe fazer etc."></textarea>
+
+                <button type="submit" class="cta-button">Enviar candidatura</button>
+
+                <!-- Mensagem de resposta (sucesso ou erro) -->
+                <p id="contratar-feedback" class="feedback-msg"></p>
+            </form>
+        </div>
+
+    </div>
+</section>
+
 
 
 <!-- 
