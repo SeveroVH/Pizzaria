@@ -1,24 +1,25 @@
 <?php
-// conexao.php - Conector PDO com o MySQL da Pizzaria Brasa
+// Conexão com o banco no InfinityFree.
+// Os outros arquivos PHP fazem: require 'conexao.php';
 
-$host    = 'localhost:8090';
-$banco   = 'pizzaria_brasa';
-$usuario = 'root';
-$senha   = '';
-$charset = 'utf8mb4';
-
-$dsn = "mysql:host=$host;dbname=$banco;charset=$charset";
-
-$opcoes = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES   => false,
-];
+$host  = 'sql310.infinityfree.com';
+$banco = 'if0_43527701_pizzaria';
+$user  = 'if0_43527701';
+$senha = 'COLOQUE_AQUI_A_SENHA_DO_VPANEL';   // senha da conta (vPanel), NÃO suba isso para o GitHub
 
 try {
-    $pdo = new PDO($dsn, $usuario, $senha, $opcoes);
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$banco;charset=utf8mb4",
+        $user,
+        $senha,
+        [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]
+    );
 } catch (PDOException $e) {
-    error_log('Erro de conexão: ' . $e->getMessage());
     http_response_code(500);
-    exit('Não foi possível conectar ao banco de dados.');
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => false, 'erro' => 'Falha ao conectar ao banco.']);
+    exit;
 }
