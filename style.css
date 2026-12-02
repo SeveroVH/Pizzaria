@@ -1270,3 +1270,65 @@ footer {
         height: 200px;
     }
 }
+
+/*
+   22 PÁGINA CONTRATAR PIZZAIOLO
+
+   Formulário de candidatura. Usa as mesmas cores do site
+   (variáveis do bloco 01), então o modo escuro funciona sozinho.
+*/
+
+/* Fundo da página CONTRATAR (um vermelho bem fraquinho, igual ao Sorteio) */
+.area-contratar {
+    background: var(--tint-sorteio);
+}
+
+/* A caixa que guarda o formulário */
+.contratar-container {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* O formulário em si (um "cartão") */
+.contratar-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Os nomes acima de cada campo */
+.contratar-form label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 4px;
+}
+
+/* Os campos (texto, número, e-mail, lista e caixa de texto grande) */
+.contratar-form input,
+.contratar-form select,
+.contratar-form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 0 0 14px;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+/* A caixa de texto grande só estica para baixo */
+.contratar-form textarea {
+    resize: vertical;
+}
+
+/* Campo clicado: a borda fica colorida */
+.contratar-form input:focus,
+.contratar-form select:focus,
+.contratar-form textarea:focus {
+    outline: none;
+    border-color: var(--fire);
+}
