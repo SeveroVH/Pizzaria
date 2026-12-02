@@ -569,13 +569,17 @@ checkoutForm.addEventListener("submit", async (e) => {
 
     // try = "tente fazer isto". Se der erro, o "catch" cuida. O "finally" roda sempre.
     try {
-        // AQUI, num site de verdade, os dados iriam para um servidor.
-        // Como não há servidor, SIMULAMOS a espera de 0,8 segundo.
-        await new Promise(resolve => setTimeout(resolve, 800));
+        // Envia o pedido para o servidor (criar_pedido.php), que grava no banco
+const resp = await fetch("criar_pedido.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome, whatsapp, endereco, pagamento, itens: cartArray })
+});
+const resultado = await resp.json();
+if (!resp.ok || !resultado.ok) throw new Error(resultado.erro || "Erro");
 
-        // Número do pedido: o último número + 1 (começa em 1001)
-        const numero = (ordersArray.length > 0 ? ordersArray[0].numero : 1000) + 1;
-
+// Número do pedido: vem do banco
+const numero = resultado.numero;
         // unshift() coloca o pedido novo no INÍCIO da lista
         ordersArray.unshift({
             numero: numero,
